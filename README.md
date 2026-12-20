@@ -1,4 +1,4 @@
-# Vikas Gopal Sultane | VAPT & Security Engineer
+# Vikas Sultane | Security Engineer
 
 My portfolio covers web and API security, vulnerability assessment and penetration testing (VAPT), and digital forensics. It includes my experience, three projects and a downloadable résumé.
 

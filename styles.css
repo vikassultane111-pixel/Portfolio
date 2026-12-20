@@ -78,7 +78,7 @@ nav a[aria-current]::after{transform:scaleX(1)}
 .availability{display:flex;align-items:center;gap:.63rem;font-size:.905rem;font-weight:500;letter-spacing:-.01em;color:var(--nav);padding-left:.28rem}
 .availability span{width:.5rem;height:.5rem;border-radius:50%;background:#14af76;box-shadow:0 0 0 .275rem #16b7781a}
 h1{font-size:clamp(3.25rem,6.45vw,5.75rem);margin:1.25rem 0 0 -.045em;line-height:1.05;letter-spacing:-.04em;font-weight:700;white-space:nowrap}
-.role{font-weight:580;color:var(--blue);font-size:clamp(1.25rem,1.65vw,1.55rem);letter-spacing:-.022em;line-height:1.38;margin:.54rem 0 0 -.03em;max-width:42rem}
+.role{font-weight:580;color:var(--blue);font-size:clamp(1.9rem,3.05vw,2.8rem);letter-spacing:-.031em;line-height:1.23;margin:.54rem 0 0 -.03em}
 .summary{font-size:clamp(1.125rem,1.414vw,1.275rem);color:var(--dim);max-width:27.5em;line-height:1.6;margin:1.25rem 0 0;letter-spacing:-.012em}
 .intro-actions{display:flex;gap:.9rem;align-items:center;margin-top:2.02rem}
 .intro-meta,.socials,.socials a,.place{display:flex;align-items:center}
@@ -227,7 +227,7 @@ footer a{font-weight:550}
   .header-actions{gap:.25rem;margin-right:-.45rem}
   .intro{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding-block:3.15rem 2.65rem}
   .intro-copy{align-self:stretch;max-width:33rem}
-  h1{font-size:clamp(2.25rem,10.8vw,3.25rem);margin-top:1.02rem;letter-spacing:-.041em;white-space:normal}
+  h1{font-size:clamp(2.58rem,12.25vw,4.25rem);margin-top:1.02rem;letter-spacing:-.041em}
   .availability{font-size:.88rem}
   .role{font-size:clamp(1.64rem,6.65vw,2.38rem);margin-top:.38rem}
   .summary{margin-top:1.08rem;font-size:1.055rem;max-width:29rem;line-height:1.58}
