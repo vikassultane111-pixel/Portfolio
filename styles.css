@@ -126,6 +126,9 @@ h1{font-size:clamp(3.25rem,6.45vw,5.75rem);margin:1.25rem 0 0 -.045em;line-heigh
 .project-picture{width:100%;aspect-ratio:1.32;border-radius:.88rem;position:relative;overflow:hidden;background:#daeeff}
 .project-picture:before{content:'';position:absolute;inset:0;background-image:url(assets/work.webp);background-position:var(--pos) center;background-size:300% auto;background-repeat:no-repeat;transition:transform .45s ease}
 .art-api{--pos:0%}.art-tool{--pos:50%}.art-board{--pos:100%}
+.art-meta{background:linear-gradient(135deg,#101a2f 0%,#1657ef 58%,#74a7ff 100%)}
+.art-meta:before{display:none}
+.art-meta:after{content:"META\A DRISHTI";white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.05;font-weight:760;letter-spacing:.08em;text-align:center;text-shadow:0 2px 18px #07143255}
 .project:has(button:hover) .project-picture:before,.project:has(button:focus-visible) .project-picture:before{transform:scale(1.035)}
 .project h3{font-size:clamp(1.35rem,1.74vw,1.55rem)}
 .project .category,.project-dialog .category{font-size:.79rem;line-height:1.5;letter-spacing:.083em;text-transform:uppercase;font-weight:650;color:var(--blue);margin-top:1.5rem;margin-bottom:.55rem}
