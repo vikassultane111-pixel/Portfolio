@@ -11,7 +11,7 @@ function updateTheme() {
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
   mode.setAttribute('aria-label', label);
   mode.title = label;
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#03112b' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#060e1d' : '#ffffff';
 }
 mode.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
