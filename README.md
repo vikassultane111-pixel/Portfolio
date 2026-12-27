@@ -35,11 +35,11 @@ Review the résumé, email address, WhatsApp number and job details before makin
 | File | What it controls |
 | --- | --- |
 | `index.html` | Profile, contact links, skills, career history and project descriptions |
-| `styles.css` | Colors, typography, breakpoints and the mobile forensics hero |
+| `styles.css` | Colors, typography, breakpoints and the fingerprint animation |
 | `app.js` | Mobile navigation, theme switch, skill search and filters, project dialogs, and the email copy button |
-| `assets/theme.js` | Applies the saved light theme before the page appears (dark by default) |
+| `assets/theme.js` | Applies the saved theme before the page appears |
 | `assets/Vikas-Sultane-Resume.pdf` | Replace this PDF using the same filename to update both download links |
-| `assets/mobile-forensics.webp`, `assets/metadrishti.webp`, `assets/work.webp`, and `assets/vs.svg` | Hero artwork, project illustrations and monogram |
+| `assets/biometric.webp`, `assets/metadrishti.webp`, `assets/work.webp`, and `assets/vs.svg` | Hero artwork, project illustrations and monogram |
 
 To add a skill, edit the list in the relevant `<article class="skill-group">` in `index.html`. The desktop menu and mobile picker both use `data-label`. Use `data-terms` for optional search aliases. Each group has one of three section names, `skills`, `tools`, or `standards`. Use **View all** to see every topic in the selected section, or search across all 19 topics.
 
