@@ -104,10 +104,12 @@ nav a[aria-current]::after{transform:scaleX(1)}
   mask-image:radial-gradient(ellipse 33% 68% at 100% 21%,black,transparent 87%)
 }
 .intro{
+  --strip-height:clamp(6rem,14svh,8.4rem);
+  --lead-height:clamp(31rem,100svh - var(--bar) - var(--strip-height) - 1px,45rem);
   display:grid;position:relative;grid-template-columns:49% 51%;align-items:center;
-  grid-template-rows:minmax(clamp(34rem,100svh - var(--bar) - 8.4rem,45rem),auto) auto
+  grid-template-rows:minmax(var(--lead-height),auto) auto
 }
-.intro-copy{position:relative;z-index:1;padding-block:clamp(3rem,4.55vw,4.8rem);min-width:0}
+.intro-copy{position:relative;z-index:1;padding-block:clamp(2rem,12svh - 3.35rem,4.8rem);min-width:0}
 .availability{
   display:flex;align-items:center;width:fit-content;gap:.7rem;
   font-size:.875rem;line-height:1.4;font-weight:500;letter-spacing:.005em;
@@ -117,7 +119,7 @@ nav a[aria-current]::after{transform:scaleX(1)}
 .availability::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #21d6a01a}
 h1{
   margin:clamp(1.55rem,2.05vw,2rem) 0 0 -.042em;font-size:clamp(2.9rem,6.1vw,5.7rem);
-  line-height:1.1;letter-spacing:-.044em;font-weight:730
+  line-height:1.1;letter-spacing:-.035em;font-weight:715
 }
 .hello{
   display:block;font-size:.42em;line-height:1.24;font-weight:540;
@@ -133,7 +135,7 @@ h1{
 }
 .summary{
   font-size:clamp(1.03rem,1.35vw,1.21rem);line-height:1.68;color:var(--dim);
-  margin-top:1.15rem;max-width:min(28.6em,94%)
+  margin-top:1.15rem;max-width:min(28.6em,94%);text-wrap:balance
 }
 .intro-actions{display:flex;align-items:center;gap:1rem;margin-top:clamp(1.75rem,2.55vw,2.48rem)}
 .intro-actions .button{min-height:3.32rem;padding-inline:1.45rem}
@@ -141,7 +143,10 @@ h1{
 .intro-actions .arrow{stroke-width:2.15;transition:transform .18s}
 .intro-actions .primary:hover .arrow{transform:translateX(3px)}
 .visual{position:relative;pointer-events:none;width:123%;margin-left:-9%}
-.visual img{width:100%;height:auto;display:block}
+.visual img{width:100%;height:auto;display:block;object-fit:contain}
+@media(min-width:64.01rem){
+  [data-theme=dark] .visual img{max-height:var(--lead-height)}
+}
 [data-theme=dark] .visual{
   mix-blend-mode:screen;
   mask-image:linear-gradient(90deg,transparent,#000 11% 88%,transparent),linear-gradient(transparent,#000 5% 86%,transparent 99%);
@@ -156,7 +161,7 @@ h1{
 /* Focus areas */
 .specialties{
   position:relative;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  list-style:none;padding:0;border-top:1px solid var(--hair);min-height:8.4rem;align-items:center
+  list-style:none;padding:0;border-top:1px solid var(--hair);min-height:var(--strip-height);align-items:center
 }
 .specialties li{position:relative}
 .specialties li+li::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--hair)}
@@ -187,11 +192,10 @@ h1{
   nav{gap:1.55vw}
   .intro-actions{gap:.8rem}
   .intro-actions .button{font-size:.945rem;padding-inline:1.08rem;min-height:3.1rem}
-  .intro{grid-template-rows:minmax(clamp(32rem,100svh - var(--bar) - 7rem,39rem),auto) auto}
-  .specialties{min-height:7rem}
   .bio{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:64rem){
+  .intro{--strip-height:7.75rem;--lead-height:clamp(32rem,100svh - var(--bar) - var(--strip-height) - 1px,39rem)}
   .header-contact{display:none}
   nav{gap:2.4vw}
   .intro-actions .button{font-size:.905rem;padding-inline:.92rem;gap:.55rem}
@@ -222,7 +226,7 @@ h1{
   h1{font-size:clamp(2.45rem,12.3vw,4.5rem);margin:1.26rem -.035em 0;letter-spacing:-.04em}
   .hello{font-size:clamp(1.32rem,5.35vw,1.73rem);margin:0 0 .17em}
   .role{font-size:clamp(1rem,4.73vw,1.6rem);margin:.78rem auto 0;letter-spacing:-.02em}
-  .summary{font-size:clamp(.96rem,3.85vw,1.08rem);line-height:1.59;margin:1rem auto 0;max-width:29em;text-wrap:balance}
+  .summary{font-size:clamp(.96rem,3.85vw,1.08rem);line-height:1.59;margin:1rem auto 0;max-width:29em}
   .intro-actions{margin:1.46rem auto 0;justify-content:center;gap:clamp(.55rem,2.7vw,1rem)}
   .intro-actions .button{font-size:clamp(.85rem,3.62vw,1rem);padding:.76rem .96em;min-height:3rem;gap:.52em}
   .intro-actions .icon{width:1.18em;height:1.18em}
