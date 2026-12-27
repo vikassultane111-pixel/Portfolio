@@ -11,7 +11,7 @@ function updateTheme() {
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
   mode.setAttribute('aria-label', label);
   mode.title = label;
-  document.querySelector('meta[name="theme-color"]').content = dark ? '#0d1524' : '#ffffff';
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#03112b' : '#ffffff';
 }
 mode.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -110,6 +110,18 @@ const categories = [...skillGrid.querySelectorAll('article')].map((element, inde
 function chooseTopic(index) {
   selected.set(activeFilter, index);
   showSkills();
+}
+// The hero shortcuts also work when a previous search or filter is active.
+for (const link of document.querySelectorAll('.specialties [data-topic]')) {
+  link.addEventListener('click', () => {
+    const topic = categories.find(c => c.section === 'skills' && c.label === link.dataset.topic);
+    if (!topic) return;
+    skillField.value = '';
+    activeFilter = topic.section;
+    viewAll = false;
+    populatePicker();
+    chooseTopic(topic.index);
+  });
 }
 function populatePicker() {
   const options = categories.filter(c => c.section === activeFilter)

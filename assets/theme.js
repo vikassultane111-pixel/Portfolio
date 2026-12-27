@@ -1,5 +1,5 @@
 try {
-  if (localStorage.getItem('vs-color-scheme') === 'dark') {
-    document.documentElement.dataset.theme = 'dark';
+  if (localStorage.getItem('vs-color-scheme') === 'light') {
+    document.documentElement.dataset.theme = 'light';
   }
 } catch {}
