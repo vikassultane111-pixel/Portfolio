@@ -5,6 +5,7 @@ I test web applications, APIs, and Android apps. This portfolio covers my work i
 ## Projects
 
 - [DecoderX Toolkit](https://decoderx.pages.dev) converts text between common formats in the browser.
+- [StudyBookStore](https://studybookstore.pages.dev/) lets readers find books, read PDFs, and request titles without an account.
 - [MetaDrishti](https://metadrishti.pages.dev/) lets people inspect and compare file metadata locally. The Advanced Metadata Remover strips sensitive tags from images before sharing.
 - **API security test suite** covers permissions for students, faculty, and administrators across institutions.
 - **Microstrip patch antenna** was my final engineering project for IoT gateways.
