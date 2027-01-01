@@ -61,6 +61,26 @@ window.addEventListener('resize', markSection);
 window.addEventListener('pageshow', markSection);
 markSection();
 
+// Both sets remain visible when JavaScript is unavailable.
+const projectFilters = document.querySelector('.project-filters');
+const projectGroups = document.querySelectorAll('#apps, #studies');
+projectFilters.hidden = false;
+projectFilters.addEventListener('click', event => {
+  const choice = event.target.closest('button[data-kind]');
+  if (!choice) return;
+  const kind = choice.dataset.kind;
+  for (const button of projectFilters.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === choice));
+  }
+  let count = 0;
+  for (const group of projectGroups) {
+    group.hidden = kind !== 'all' && kind !== group.id;
+    if (!group.hidden) count += group.children.length;
+  }
+  document.getElementById('projects-status').textContent = count + ' projects shown for ' + choice.textContent;
+  markSection();
+});
+
 // All entries live in the HTML. Browsing, filtering and search are enhancements.
 const choices = document.querySelector('.skill-choices');
 const filters = [...choices.querySelectorAll('[data-filter]')];

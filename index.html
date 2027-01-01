@@ -20,6 +20,8 @@
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5.2 5.2"/></symbol>
   <symbol id="cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></symbol>
   <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.4" y="2" width="13.2" height="20" rx="2.7"/><path d="M10 5h4m-3 14h2"/></symbol>
@@ -168,62 +170,69 @@
     <div class="frame">
       <div class="heading-row">
         <h2 id="projects-title">Selected projects<span>.</span></h2>
-        <a class="text-action" href="https://github.com/vikassultane" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#github"/></svg>GitHub</a>
+        <div class="project-filters" role="group" aria-label="Filter projects" hidden>
+          <button type="button" aria-pressed="true" aria-controls="apps studies" data-kind="all">All projects</button>
+          <button type="button" aria-pressed="false" aria-controls="apps studies" data-kind="apps">Live apps</button>
+          <button type="button" aria-pressed="false" aria-controls="apps studies" data-kind="studies">Case studies</button>
+        </div>
       </div>
-      <article class="highlight" aria-labelledby="featured-title">
-        <a class="cover-link project-picture art-tool" href="https://decoderx.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Visit DecoderX Toolkit"></a>
-        <div class="highlight-body">
-          <p class="category">Developer tools</p>
-          <h3 id="featured-title">DecoderX Toolkit</h3>
-          <p>I built DecoderX to read encoded text while reviewing web and API data. It shows the converted text as I type, so I can compare both versions in one browser tab.</p>
-          <p>It supports Base64, hexadecimal, Unicode escape sequences, HTML entities, and ROT13.</p>
-          <div class="highlight-actions">
-            <a class="button primary" href="https://decoderx.pages.dev" target="_blank" rel="noopener noreferrer">Open DecoderX</a>
-            <button class="text-action" type="button" data-open="decoder" aria-haspopup="dialog" aria-label="View DecoderX Toolkit details">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <article class="highlight" aria-labelledby="library-title">
-        <a class="cover-link project-picture art-meta" href="https://studybookstore.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Visit StudyBookStore">
-          <img src="assets/studybookstore.webp" width="800" height="800" loading="lazy" alt="Open book with a blue ribbon bookmark on a glass tablet">
-        </a>
-        <div class="highlight-body">
-          <p class="category">Digital library</p>
-          <h3 id="library-title">StudyBookStore</h3>
-          <p>I built StudyBookStore so students and researchers can find books, read PDFs online, and request new titles without creating an account.</p>
-          <p>Readers can bookmark pages and pick up where they left off. The reader saves their progress automatically.</p>
-          <div class="highlight-actions">
-            <a class="button primary" href="https://studybookstore.pages.dev/" target="_blank" rel="noopener noreferrer">Open StudyBookStore</a>
-            <button class="text-action" type="button" data-open="library" aria-haspopup="dialog" aria-label="View StudyBookStore details">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
-          </div>
-        </div>
-      </article>
-      <div class="work-grid">
-        <article class="project">
-          <a class="project-picture art-meta" href="https://metadrishti.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Visit MetaDrishti">
-            <img src="assets/metadrishti.webp" width="1254" height="1254" loading="lazy" alt="Glass magnifier over a photo and GPS pin">
-          </a>
-          <p class="category">Digital forensics &amp; privacy</p>
-          <h3>MetaDrishti</h3>
-          <p>MetaDrishti compares files in your browser. Its Advanced Metadata Remover strips GPS and camera details from images.</p>
-          <div class="project-actions">
-            <button class="text-action" type="button" data-open="meta" aria-haspopup="dialog" aria-label="View MetaDrishti details">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
-            <a class="text-action" href="https://metadrishti.pages.dev/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#globe"/></svg>Open MetaDrishti</a>
+      <p class="sr" id="projects-status" role="status"></p>
+      <div class="gallery" id="apps">
+        <article class="app-card" aria-labelledby="metadrishti-title">
+          <a class="art art-meta" href="https://metadrishti.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open MetaDrishti in a new tab"><img src="assets/metadrishti.webp" width="1254" height="1254" alt="" loading="lazy"></a>
+          <div class="app-body">
+            <p class="category">Privacy &amp; forensics</p>
+            <h3 id="metadrishti-title">MetaDrishti</h3>
+            <p>Inspect file metadata and remove location and camera details from photos before sharing.</p>
+            <div class="app-actions">
+              <a href="https://metadrishti.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open MetaDrishti in a new tab">Live app <svg aria-hidden="true" class="icon"><use href="#arrow-up-right"/></svg></a>
+              <button type="button" data-open="meta" aria-controls="meta" aria-haspopup="dialog" aria-label="View MetaDrishti details">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
+            </div>
           </div>
         </article>
-        <article class="project">
-          <div class="project-picture art-api" aria-hidden="true"></div>
-          <p class="category">Application security</p>
-          <h3>API security test suite</h3>
-          <p>I wrote over 100 test cases to check whether an education platform keeps each institution’s records private.</p>
-          <button type="button" class="text-action details" data-open="suite" aria-haspopup="dialog" aria-label="Read about the API security test suite">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
+        <article class="app-card" aria-labelledby="featured-title">
+          <a class="art art-decoder" href="https://decoderx.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open DecoderX Toolkit in a new tab"><span class="sprite"></span></a>
+          <div class="app-body">
+            <p class="category">Developer tools</p>
+            <h3 id="featured-title">DecoderX Toolkit</h3>
+            <p>Compare encoded and decoded text side by side across five formats, including Base64 and Unicode.</p>
+            <div class="app-actions">
+              <a href="https://decoderx.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Open DecoderX Toolkit in a new tab">Live app <svg aria-hidden="true" class="icon"><use href="#arrow-up-right"/></svg></a>
+              <button type="button" data-open="decoder" aria-controls="decoder" aria-haspopup="dialog" aria-label="View DecoderX Toolkit details">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
+            </div>
+          </div>
         </article>
-        <article class="project">
-          <div class="project-picture art-board" aria-hidden="true"></div>
-          <p class="category">Electronics &amp; IoT</p>
-          <h3>Microstrip patch antenna</h3>
-          <p>I designed and fabricated a compact antenna for wireless communication in IoT gateways.</p>
-          <button type="button" class="text-action details" data-open="antenna" aria-haspopup="dialog" aria-label="Read about the microstrip patch antenna">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
+        <article class="app-card" aria-labelledby="library-title">
+          <a class="art art-library" href="https://studybookstore.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open StudyBookStore in a new tab"><img src="assets/studybookstore.webp" width="800" height="800" alt="" loading="lazy"></a>
+          <div class="app-body">
+            <p class="category">Digital library</p>
+            <h3 id="library-title">StudyBookStore</h3>
+            <p>Read PDFs, save your place, and request new books without creating an account.</p>
+            <div class="app-actions">
+              <a href="https://studybookstore.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Open StudyBookStore in a new tab">Live app <svg aria-hidden="true" class="icon"><use href="#arrow-up-right"/></svg></a>
+              <button type="button" data-open="library" aria-controls="library" aria-haspopup="dialog" aria-label="View StudyBookStore details">View details <svg aria-hidden="true" class="icon"><use href="#plus"/></svg></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="studies" id="studies">
+        <article class="case" aria-labelledby="api-card-title">
+          <div class="art art-suite" aria-hidden="true"><span class="sprite"></span></div>
+          <div>
+            <p class="category">Application security</p>
+            <h3 id="api-card-title">API security test suite</h3>
+            <p>100+ test cases covering access to student and staff records across institutions.</p>
+            <button class="read" type="button" data-open="suite" aria-controls="suite" aria-label="Read API security test suite case study" aria-haspopup="dialog">Read case study <svg aria-hidden="true" class="icon"><use href="#arrow-right"/></svg></button>
+          </div>
+        </article>
+        <article class="case" aria-labelledby="antenna-card-title">
+          <div class="art art-antenna" aria-hidden="true"><span class="sprite"></span></div>
+          <div>
+            <p class="category">Electronics &amp; IoT</p>
+            <h3 id="antenna-card-title">Microstrip patch antenna</h3>
+            <p>A compact antenna I designed and built for an IoT gateway during my engineering degree.</p>
+            <button class="read" type="button" data-open="antenna" aria-controls="antenna" aria-label="Read Microstrip patch antenna case study" aria-haspopup="dialog">Read case study <svg aria-hidden="true" class="icon"><use href="#arrow-right"/></svg></button>
+          </div>
         </article>
       </div>
     </div>
