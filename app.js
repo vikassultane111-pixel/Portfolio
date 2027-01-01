@@ -81,146 +81,105 @@ projectFilters.addEventListener('click', event => {
   markSection();
 });
 
-// All entries live in the HTML. Browsing, filtering and search are enhancements.
-const choices = document.querySelector('.skill-choices');
-const filters = [...choices.querySelectorAll('[data-filter]')];
-const skillField = document.querySelector('#skill-search');
-const clearSearch = document.querySelector('.skill-search button');
-const resultsLabel = document.querySelector('#match-count');
-const emptyResults = document.querySelector('.no-matches');
-const toggleView = document.querySelector('#toggle-skills');
-const skillGrid = document.querySelector('#skill-groups');
-const skillBrowser = document.querySelector('.skill-browser');
-const sidebar = document.querySelector('.skill-sidebar');
-const topics = sidebar.querySelector('.topic-list');
-const picker = sidebar.querySelector('select');
-const pickerIcon = sidebar.querySelector('.topic-select use');
-const selected = new Map();
-let activeFilter = filters[0].dataset.filter;
-let viewAll = false;
-
-const normalized = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-function searchMatcher(value) {
-  const terms = normalized(value).split(' ');
-  return content => {
-    const words = content.split(' ');
-    // Keep short abbreviations at the start of words, e.g. Git vs digital.
-    return terms.every(term => term.length <= 3
-      ? words.some(word => word.startsWith(term))
-      : content.includes(term) || content.replaceAll(' ', '').includes(term));
-  };
-}
-const categories = [...skillGrid.querySelectorAll('article')].map((element, index) => {
-  const {section, label, terms} = element.dataset;
-  const heading = element.querySelector('h3');
-  const title = normalized([heading.textContent, terms].join(' '));
-  const items = [...element.querySelectorAll('li')].map(li => ({
-    li, text: normalized([title, li.textContent, li.dataset.terms].join(' '))
+// The topic lists are part of the HTML and stay readable without scripts.
+const controls = document.querySelector('.explore-controls');
+const choices = [...controls.querySelectorAll('[data-filter]')];
+const field = document.querySelector('#skill-search');
+const clear = controls.querySelector('.skill-search button');
+const summary = document.querySelector('#match-count');
+const empty = document.querySelector('.no-matches');
+const grid = document.querySelector('#skill-groups');
+const topicDialog = document.querySelector('#topic-detail');
+const content = topicDialog.querySelector('.topic-content');
+const categories = {skills:'Security', tools:'Tools & platforms', standards:'Standards & documentation'};
+const normal = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const topics = [...grid.querySelectorAll('.topic')].map(card => {
+  const button = card.querySelector('[data-topic]');
+  const body = card.querySelector('.topic-body');
+  const heading = body.querySelector('h3').textContent;
+  const section = card.dataset.section;
+  const key = normal([card.dataset.label, card.dataset.terms, button.textContent, heading].join(' '));
+  const terms = [...body.querySelectorAll('li,.related-tools span')].map(li => ({
+    text:li.textContent, key:normal([key,li.textContent,li.dataset.terms].join(' '))
   }));
-  const button = document.createElement('button');
-  const icon = heading.querySelector('svg');
-  button.type = 'button';
-  button.append(icon.cloneNode(true), document.createTextNode(label));
-  button.setAttribute('aria-controls', 'skill-groups');
-  button.addEventListener('click', () => chooseTopic(index));
-  topics.append(button);
-  if (!selected.has(section)) selected.set(section, index);
-  return {element, section, label, index, items, button, icon: icon.querySelector('use').getAttribute('href')};
+  const hit = document.createElement('p');
+  hit.className = 'match-description';
+  card.append(hit);
+  const badge = document.createElement('div');
+  badge.className = 'result-category';
+  badge.textContent = categories[section];
+  card.prepend(badge);
+  button.addEventListener('click', () => {
+    topicDialog.querySelector('#topic-title').textContent = heading;
+    topicDialog.querySelector('#topic-category').textContent = categories[section];
+    const copy = body.cloneNode(true);
+    copy.querySelector('h3').remove();
+    content.replaceChildren(...copy.childNodes);
+    topicDialog.showModal();
+    topicDialog.scrollTop = 0;
+  });
+  return {card, heading, section, key, terms, hit};
 });
-function chooseTopic(index) {
-  selected.set(activeFilter, index);
-  showSkills();
-}
-function populatePicker() {
-  const options = categories.filter(c => c.section === activeFilter)
-    .map(c => new Option(c.label, c.index));
-  picker.replaceChildren(...options);
-}
-function showSkills() {
-  const query = normalized(skillField.value);
+let current = 'skills';
+function displaySkills(){
+  const query = normal(field.value);
   const searching = Boolean(query);
-  const showingOne = !searching && !viewAll;
-  const matches = searchMatcher(query);
-  const current = selected.get(activeFilter);
-  choices.hidden = searching;
-  clearSearch.hidden = !skillField.value;
-  sidebar.hidden = !showingOne;
-  skillBrowser.classList.toggle('browse', showingOne);
-  skillBrowser.classList.toggle('results', searching);
-  filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === activeFilter)));
-  toggleView.hidden = searching;
-  toggleView.querySelector('span').textContent = viewAll ? 'By topic' : 'View all';
-  toggleView.querySelector('use').setAttribute('href', viewAll ? '#split' : '#rows');
-  picker.value = String(current);
-  pickerIcon.setAttribute('href', categories[current].icon);
-  let total = 0, groupCount = 0;
-  for (const {section, element, index, button, items} of categories) {
-    const inFilter = section === activeFilter;
-    button.hidden = !inFilter;
-    button.setAttribute('aria-pressed', String(current === index));
-    let count = 0;
-    for (const {li, text} of items) {
-      li.hidden = searching && !matches(text);
-      if (!li.hidden) count++;
-    }
-    const visible = searching ? count > 0 : inFilter && (viewAll || index === current);
-    element.hidden = !visible;
-    if (visible) {
-      groupCount++;
-      total += count;
-    }
+  const words = query.split(' ');
+  const matches = text => words.every(word => word.length <= 3 ?
+    text.split(' ').some(part => part.startsWith(word)) :
+    text.includes(word) || text.replaceAll(' ','').includes(word));
+  grid.dataset.view = searching ? 'search' : current;
+  choices.forEach(choice => choice.setAttribute('aria-pressed', String(!searching && current === choice.dataset.filter)));
+  clear.hidden = !field.value;
+  controls.querySelector('kbd').hidden = !clear.hidden;
+  let count = 0;
+  for(const {card,heading,section,key,terms,hit} of topics){
+    const found = searching ? terms.filter(item => matches(item.key)) : [];
+    card.hidden = searching ? !found.length : section !== current;
+    if(card.hidden) continue;
+    count++;
+    if(searching) hit.textContent = matches(key) ? heading : found.slice(0,3).map(item=>item.text).join(' · ');
   }
-  emptyResults.hidden = total > 0;
-  skillBrowser.hidden = total === 0;
-  skillBrowser.classList.toggle('single-result', groupCount === 1);
-  resultsLabel.textContent = searching
-    ? (total ? total + (total === 1 ? ' match in ' : ' matches in ') + groupCount +
-        (groupCount === 1 ? ' topic' : ' topics') : 'No matching skills or tools')
-    : '';
+  empty.hidden = count > 0;
+  summary.textContent = searching ? (count ? count + (count === 1 ? ' matching topic' : ' matching topics') : 'No matching topics') : '';
   markSection();
 }
-function resetSearch() {
-  skillField.value = '';
-  showSkills();
-  skillField.focus({preventScroll: true});
+function clearSearch(){
+  field.value = '';
+  displaySkills();
+  field.focus({preventScroll:true});
 }
-picker.addEventListener('change', () => chooseTopic(Number(picker.value)));
-skillField.addEventListener('input', showSkills);
-clearSearch.addEventListener('click', resetSearch);
-emptyResults.querySelector('button').addEventListener('click', resetSearch);
-for (const filter of filters) {
-  filter.addEventListener('click', () => {
-    activeFilter = filter.dataset.filter;
-    populatePicker();
-    showSkills();
-  });
-}
-toggleView.addEventListener('click', () => {
-  viewAll = !viewAll;
-  showSkills();
-});
-topics.addEventListener('keydown', event => {
-  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+choices.forEach(button=>button.addEventListener('click',()=>{
+  current=button.dataset.filter;
+  field.value='';
+  displaySkills();
+}));
+field.addEventListener('input',displaySkills);
+clear.addEventListener('click',clearSearch);
+empty.querySelector('button').addEventListener('click',clearSearch);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && event.target===field && field.value) clearSearch();
+  if(event.key!=='/' || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') ||
+     event.target.matches('input,textarea,[contenteditable]')) return;
   event.preventDefault();
-  const shown = categories.filter(c => c.section === activeFilter);
-  const current = shown.findIndex(c => c.button === event.target);
-  const to = {ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: shown.length - 1};
-  const target = shown[(to[event.key] + shown.length) % shown.length];
-  target.button.focus();
-  chooseTopic(target.index);
+  showMenu(false);
+  document.getElementById('skills').scrollIntoView({block:'start'});
+  field.focus({preventScroll:true});
 });
-populatePicker();
-showSkills();
-document.querySelector('.skill-search').hidden = false;
-document.querySelector('.filters').hidden = false;
+displaySkills();
+controls.hidden=false;
 
-for (const button of document.querySelectorAll('[data-open]')) {
-  const dialog = document.getElementById(button.dataset.open);
-  button.addEventListener('click', () => {
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  });
-}
+// Let a reader open the relevant project from a topic and return to it on close.
+document.addEventListener('click',event=>{
+  const opener = event.target.closest('[data-open]');
+  if(!opener) return;
+  const dialog = document.getElementById(opener.dataset.open);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+});
+topicDialog.addEventListener('click',event=>{
+  if(event.target.closest('a[href="#experience"]')) topicDialog.close();
+});
 for (const dialog of document.querySelectorAll('.project-dialog')) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

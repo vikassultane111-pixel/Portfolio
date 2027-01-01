@@ -9,11 +9,11 @@
   <meta property="og:title" content="Vikas Sultane | Security Engineer">
   <meta property="og:description" content="Explore Vikas Sultane’s work in application security and digital forensics, including DecoderX and MetaDrishti.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/biometric.webp">
+  <meta property="og:image" content="assets/chip.webp">
   <title>Vikas Sultane | Security Engineer</title>
   <link rel="icon" href="assets/vs.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/biometric.webp">
+  <link rel="preload" as="image" href="assets/chip.webp">
   <script src="assets/theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
@@ -22,6 +22,8 @@
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 12v3"/></symbol>
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5.2 5.2"/></symbol>
   <symbol id="cap" viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></symbol>
   <symbol id="mobile" viewBox="0 0 24 24"><rect x="5.4" y="2" width="13.2" height="20" rx="2.7"/><path d="M10 5h4m-3 14h2"/></symbol>
@@ -88,10 +90,9 @@
     <a class="brand" href="#home" aria-label="Vikas Sultane home"><img src="assets/vs.svg" width="46" height="30" alt=""><span>Vikas Sultane</span></a>
     <nav aria-label="Main navigation" id="navigation">
       <a href="#home" aria-current="location">Home</a>
-      <a href="#expertise">Expertise</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
       <a class="mobile-contact" href="#contact">Contact</a>
     </nav>
     <div class="header-actions">
@@ -106,62 +107,495 @@
 
 <main id="main">
   <section class="hero" id="home" aria-labelledby="name">
-    <div class="hero-grid" aria-hidden="true"></div>
     <div class="frame intro">
       <div class="intro-copy">
         <div class="availability"><span></span>Open to opportunities</div>
         <h1 id="name">Vikas Sultane<span>.</span></h1>
         <p class="role">Security Engineer</p>
-        <p class="summary">I test web applications and APIs, help developers fix security flaws, and build tools for digital forensics and privacy.</p>
+        <p class="summary">I test web and Android apps and the APIs behind them. I build tools that show people what their files reveal before they share them.</p>
         <div class="intro-actions">
           <a class="button primary" href="#projects"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>View projects</a>
-          <a class="button secondary" href="assets/Vikas-Sultane-Resume.pdf" download><svg aria-hidden="true" class="icon"><use href="#paper"/></svg>Download résumé</a>
+          <a class="button secondary" href="assets/Vikas-Sultane-Resume.pdf" download><svg aria-hidden="true" class="icon"><use href="#download"/></svg>Download résumé</a>
         </div>
         <div class="intro-meta">
           <div class="socials">
             <a href="https://www.linkedin.com/in/vikas-sultane-82244322b" target="_blank" rel="noopener noreferrer" aria-label="Vikas on LinkedIn" title="LinkedIn"><svg aria-hidden="true" class="icon"><use href="#linkedin"/></svg></a>
-            <a href="https://github.com/vikassultane" target="_blank" rel="noopener noreferrer" aria-label="Vikas on GitHub" title="GitHub"><svg aria-hidden="true" class="icon"><use href="#github"/></svg></a>
+            <a href="https://github.com/vikassultane111-pixel" target="_blank" rel="noopener noreferrer" aria-label="Vikas on GitHub" title="GitHub"><svg aria-hidden="true" class="icon"><use href="#github"/></svg></a>
             <a href="mailto:vikassultane214@gmail.com" aria-label="Email Vikas" title="Email"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg></a>
           </div>
           <div class="place"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Maharashtra, India</div>
         </div>
       </div>
       <div class="visual" aria-hidden="true">
-        <div class="scan-area">
-          <img class="biometric" src="assets/biometric.webp" alt="" width="1254" height="1254" fetchpriority="high">
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="scan-beam"><span></span></div>
-        </div>
+        <div class="blueprint"></div>
+        <svg class="circuit" viewBox="0 0 740 560" fill="none">
+          <g id="traces" stroke="currentColor" stroke-width="1.35">
+            <path d="M30 275h112l70 40h74M4 245h102l74-43h91M80 374l114-66M50 405l149-86h80M118 152l81 46 39-22M196 366l39-23 61 35v58l-64 37M35 171l69 40h42M141 71l90 52h92"/>
+            <g fill="currentColor"><circle cx="80" cy="374" r="3"/><circle cx="118" cy="152" r="3"/><circle cx="141" cy="71" r="3"/><circle cx="232" cy="473" r="3"/><circle cx="142" cy="275" r="3"/></g>
+          </g>
+          <use href="#traces" transform="translate(740 560) rotate(180)"/>
+        </svg>
+        <img class="chip" src="assets/chip.webp" alt="" width="960" height="960" fetchpriority="high">
       </div>
     </div>
   </section>
-  <section class="expertise section" id="expertise" aria-labelledby="expertise-title">
+  <section id="skills" class="section skills" aria-labelledby="skills-title">
     <div class="frame">
-      <div class="heading-row">
-        <h2 id="expertise-title">Core expertise<span>.</span></h2>
-        <a href="#skills" class="text-action"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>All skills &amp; tools</a>
+      <div class="heading-row" id="expertise">
+        <h2 id="skills-title">Skills &amp; tools<span>.</span></h2>
+        <div class="explore-controls" hidden>
+          <div class="skill-choices" role="group" aria-label="Skill categories">
+            <button type="button" data-filter="skills" aria-controls="skill-groups" aria-pressed="true">Security</button>
+            <button type="button" data-filter="tools" aria-controls="skill-groups" aria-pressed="false">Tools</button>
+            <button type="button" data-filter="standards" aria-controls="skill-groups" aria-pressed="false">Standards</button>
+          </div>
+          <div class="skill-search">
+            <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+            <input id="skill-search" type="search" placeholder="Search skills &amp; tools" aria-label="Search all skills and tools" aria-controls="skill-groups" autocomplete="off" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+            <button type="button" class="icon-button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+          </div>
+        </div>
       </div>
-      <div class="disciplines">
-        <article>
-          <svg aria-hidden="true" class="discipline-icon"><use href="#globe"/></svg>
-          <h3>Web application security</h3>
-          <p>I test how applications handle sign-in, manage sessions, and enforce business rules.</p>
-        </article>
-        <article>
-          <svg aria-hidden="true" class="discipline-icon"><use href="#api"/></svg>
-          <h3>API security</h3>
-          <p>I check that users can view or change only the records they have permission to access.</p>
-        </article>
-        <article>
-          <svg aria-hidden="true" class="discipline-icon"><use href="#shield"/></svg>
-          <h3>Penetration testing</h3>
-          <p>I prioritize vulnerabilities by risk, explain their impact, and work with developers to verify fixes.</p>
-        </article>
-        <article>
-          <svg aria-hidden="true" class="discipline-icon"><use href="#finger"/></svg>
-          <h3>Digital forensics</h3>
-          <p>I use logs, file metadata, and Windows artifacts to reconstruct events and identify gaps in the evidence.</p>
-        </article>
+      <p role="status" id="match-count"></p>
+      <div id="skill-groups">
+          <article class="topic feature" data-section="skills" data-label="Web applications" data-terms="web app security web pentesting web testing">
+            <div class="topic-heading">
+              <img class="skill-art" src="assets/web.webp" width="112" height="112" alt="">
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Web security<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>Burp Suite · OWASP ZAP</div>
+            <div class="topic-body">
+              <h3>Web Application Security</h3>
+              <p>I review how web applications handle sign-in, protect sessions, and enforce permissions.</p>
+              <ul>
+              <li>OWASP Top 10</li>
+              <li>Web Application Penetration Testing</li>
+              <li>Authentication &amp; Authorization</li>
+              <li>Session Management</li>
+              <li>Business Logic Testing</li>
+              <li>Input Validation</li>
+              <li data-terms="sqli">SQL Injection Assessment</li>
+              <li data-terms="cross-site scripting">XSS Assessment</li>
+              <li>Access Control Testing</li>
+              <li>Security Configuration Review</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Burp Suite · OWASP ZAP · Browser DevTools</span></p>
+              <button type="button" class="text-action" data-open="decoder" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View DecoderX Toolkit</button>
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="API security" data-terms="api web services">
+            <div class="topic-heading">
+              <img class="skill-art" src="assets/api.webp" width="112" height="112" alt="">
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>API security<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>Postman · cURL</div>
+            <div class="topic-body">
+              <h3>API Security</h3>
+              <p>I check what different users can see and change, including how each institution’s data stays separate.</p>
+              <ul>
+              <li data-terms="OWASP API Top 10">OWASP API Security Top 10</li>
+              <li>REST API Security</li>
+              <li data-terms="API pentesting">API Penetration Testing</li>
+              <li data-terms="broken object level authorization insecure direct object references">BOLA / IDOR</li>
+              <li data-terms="broken function level authorization">BFLA</li>
+              <li data-terms="json web tokens">Token &amp; JWT Security</li>
+              <li data-terms="multitenancy tenant isolation">Multi-Tenant Security</li>
+              <li data-terms="rate limiting">Rate Limit Assessment</li>
+              <li>API Authentication</li>
+              <li>Sensitive Data Exposure</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Postman · Burp Suite · cURL</span></p>
+              <button type="button" class="text-action" data-open="suite" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View API security test suite</button>
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="Mobile security" data-terms="android app security">
+            <div class="topic-heading">
+              <img class="skill-art" src="assets/android.webp" width="112" height="112" alt="">
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Android security<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>JADX · ADB · Frida</div>
+            <div class="topic-body">
+              <h3>Mobile Application Security</h3>
+              <p>My Android work covers how apps store data, communicate with services, and handle logs.</p>
+              <ul>
+              <li>Android Security Testing</li>
+              <li>APK Analysis</li>
+              <li>Static Analysis</li>
+              <li>Dynamic Analysis</li>
+              <li>Insecure Data Storage</li>
+              <li>SSL/TLS Assessment</li>
+              <li>Application Log Analysis</li>
+              <li>Reverse Engineering Fundamentals</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>ADB · JADX · Frida · Android Emulator · Logcat</span></p>
+              <a class="text-action" href="#experience"><svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg>View work experience</a>
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="Digital forensics" data-terms="digital forensic incident response">
+            <div class="topic-heading">
+              <img class="skill-art" src="assets/dfir.webp" width="112" height="112" alt="">
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Digital forensics<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>Autopsy · FTK Imager</div>
+            <div class="topic-body">
+              <h3>Digital Forensics &amp; DFIR</h3>
+              <p>I use timestamps, file metadata, and device history to piece together a sequence of events.</p>
+              <ul>
+              <li>Digital Evidence Collection</li>
+              <li>Metadata Analysis</li>
+              <li data-terms="artefact">Windows Artifact Analysis</li>
+              <li data-terms="filesystem">File System Forensics</li>
+              <li>USB Forensics</li>
+              <li>Browser Forensics</li>
+              <li>Log Analysis</li>
+              <li>Timeline Analysis</li>
+              <li>File Integrity Verification</li>
+              <li>Incident Response Fundamentals</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>FTK Imager · Autopsy · ExifTool · MetaDrishti</span></p>
+              <button type="button" class="text-action" data-open="meta" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View MetaDrishti</button>
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="VAPT" data-terms="pentesting">
+            <div class="topic-heading">
+              <span class="skill-art security-art vapt" aria-hidden="true"></span>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>VAPT<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>Nessus · OpenVAS</div>
+            <div class="topic-body">
+              <h3>Vulnerability Assessment &amp; Penetration Testing (VAPT)</h3>
+              <p>I document the impact of security issues and work with developers to verify each fix.</p>
+              <ul>
+              <li>Vulnerability Assessment</li>
+              <li>Penetration Testing</li>
+              <li data-terms="black-box">Black Box Testing</li>
+              <li data-terms="grey box grey-box gray-box">Gray Box Testing</li>
+              <li>Risk Assessment</li>
+              <li data-terms="common vulnerability scoring system">CVSS Scoring</li>
+              <li>Security Reporting</li>
+              <li>Remediation Validation</li>
+              <li>Security Regression Testing</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Burp Suite · Nessus · OpenVAS</span></p>
+              <button type="button" class="text-action" data-open="suite" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View API security test suite</button>
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="Network security" data-terms="networking">
+            <div class="topic-heading">
+              <span class="skill-art security-art network" aria-hidden="true"></span>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Network security<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>Wireshark · Nmap</div>
+            <div class="topic-body">
+              <h3>Network Security</h3>
+              <p>I review network traffic, service configurations, and the protocols that connect applications.</p>
+              <ul>
+              <li>TCP/IP</li>
+              <li>DNS</li>
+              <li>HTTP/HTTPS</li>
+              <li>SSL/TLS</li>
+              <li>Network Reconnaissance</li>
+              <li>Network Vulnerability Assessment</li>
+              <li>Packet Analysis</li>
+              <li>Firewall Fundamentals</li>
+              <li>Subnetting</li>
+              <li>Routing &amp; Switching</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Wireshark · Nmap · Nessus</span></p>
+
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="OSINT &amp; investigation" data-terms="open source intelligence">
+            <div class="topic-heading">
+              <span class="skill-art security-art osint" aria-hidden="true"></span>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>OSINT<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>VirusTotal · WHOIS</div>
+            <div class="topic-body">
+              <h3>OSINT &amp; Cyber Investigation</h3>
+              <p>I compare public records and threat intelligence to understand a domain’s history and digital footprint.</p>
+              <ul>
+              <li>Open Source Intelligence</li>
+              <li>Digital Footprint Analysis</li>
+              <li>IP &amp; Domain Intelligence</li>
+              <li>DNS Analysis</li>
+              <li>Threat Intelligence</li>
+              <li>Metadata Investigation</li>
+              <li>Cybercrime Investigation Fundamentals</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>VirusTotal · AbuseIPDB · WHOIS · IPinfo</span></p>
+
+            </div>
+          </article>
+          <article class="topic feature" data-section="skills" data-label="Governance &amp; risk" data-terms="governance risk compliance">
+            <div class="topic-heading">
+              <span class="skill-art security-art governance" aria-hidden="true"></span>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Governance &amp; risk<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <div class="tool-line"><svg class="icon" aria-hidden="true"><use href="#tools"/></svg>Notion · Excel</div>
+            <div class="topic-body">
+              <h3>GRC &amp; Information Security</h3>
+              <p>I contribute to security policies and document risks, controls, and incident management responsibilities.</p>
+              <ul>
+              <li data-terms="ISO IEC 27001 2022">ISO 27001:2022</li>
+              <li data-terms="information security management system">ISMS</li>
+              <li>Security Risk Assessment</li>
+              <li>Security Policy Documentation</li>
+              <li>Incident Management</li>
+              <li>Threat Intelligence Management</li>
+              <li>Network Security Policies</li>
+              <li>Information Security Controls</li>
+            </ul>
+              <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Notion · Microsoft Excel · Google Sheets</span></p>
+              <a class="text-action" href="#experience"><svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg>View work experience</a>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Web &amp; API tools" data-terms="web security tools API testing">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Web &amp; API testing<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Burp Suite, Postman, OWASP ZAP <span>+3 more</span></p>
+            <div class="topic-body">
+              <h3>Web &amp; API Security</h3>
+              <p>These are the tools I use to review web traffic, check API behavior, and document findings.</p>
+              <ul>
+              <li>Burp Suite</li>
+              <li>Postman</li>
+              <li data-terms="Zed Attack Proxy">OWASP ZAP</li>
+              <li>cURL</li>
+              <li data-terms="SQLmap">sqlmap</li>
+              <li data-terms="developer tools">Browser DevTools</li>
+            </ul>
+
+              <button type="button" class="text-action" data-open="suite" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View API security test suite</button>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Forensics tools" data-terms="DFIR digital forensic tools">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#finger"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Forensics<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">TriageIR, DART 2.0, FTK Imager <span>+8 more</span></p>
+            <div class="topic-body">
+              <h3>Digital Forensics</h3>
+              <p>My toolkit covers evidence collection, file recovery, metadata inspection, and Windows activity history.</p>
+              <ul>
+              <li>TriageIR</li>
+              <li>DART 2.0</li>
+              <li>FTK Imager</li>
+              <li>Autopsy</li>
+              <li>ExifTool</li>
+              <li>LastActivityView</li>
+              <li>USBDeview</li>
+              <li>WifiHistoryView</li>
+              <li>PhotoRec</li>
+              <li>TestDisk</li>
+              <li>MetaDrishti</li>
+            </ul>
+
+              <button type="button" class="text-action" data-open="meta" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View MetaDrishti</button>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Network &amp; assessment" data-terms="VAPT network tools">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#network"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Network assessment<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Nmap, Nessus, OpenVAS <span>+4 more</span></p>
+            <div class="topic-body">
+              <h3>Vulnerability Assessment &amp; Network Security</h3>
+              <p>I use these tools for network visibility, configuration reviews, and vulnerability assessments.</p>
+              <ul>
+              <li>Nmap</li>
+              <li>Nessus</li>
+              <li>OpenVAS</li>
+              <li>Acunetix</li>
+              <li>Nuclei</li>
+              <li>WPScan</li>
+              <li>Wireshark</li>
+            </ul>
+
+
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Android tools" data-terms="mobile app tools">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#mobile"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Android analysis<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">ADB, JADX, Apktool <span>+5 more</span></p>
+            <div class="topic-body">
+              <h3>Android Application Security</h3>
+              <p>I use an Android test environment to examine application behavior, local storage, and logs.</p>
+              <ul>
+              <li data-terms="Android Debug Bridge">ADB</li>
+              <li>JADX</li>
+              <li>Apktool</li>
+              <li>Frida</li>
+              <li>Objection</li>
+              <li>Android Emulator</li>
+              <li>SQLite3</li>
+              <li>Logcat</li>
+            </ul>
+
+              <a class="text-action" href="#experience"><svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg>View work experience</a>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="OSINT &amp; intelligence" data-terms="open source intelligence">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>OSINT &amp; intelligence<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Shodan, VirusTotal, AbuseIPDB <span>+5 more</span></p>
+            <div class="topic-body">
+              <h3>OSINT &amp; Threat Intelligence</h3>
+              <p>These sources help me compare public domain records, certificate history, and reputation reports.</p>
+              <ul>
+              <li>Shodan</li>
+              <li>VirusTotal</li>
+              <li>AbuseIPDB</li>
+              <li>WHOIS</li>
+              <li>IPinfo</li>
+              <li>SecurityTrails</li>
+              <li>Certificate Transparency</li>
+              <li data-terms="advanced search operators">Google Dorking</li>
+            </ul>
+
+
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Performance testing" data-terms="performance testing">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#gauge"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Performance testing<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Apache JMeter, Grafana k6, Vegeta <span>+0 more</span></p>
+            <div class="topic-body">
+              <h3>Performance &amp; Load Testing</h3>
+              <p>I compare response times, throughput, and error rates under different workloads.</p>
+              <ul>
+              <li>Apache JMeter</li>
+              <li>Grafana k6</li>
+              <li>Vegeta</li>
+            </ul>
+
+
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Programming &amp; scripting" data-terms="languages">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#code"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Programming<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Python, Bash, SQL <span>+3 more</span></p>
+            <div class="topic-body">
+              <h3>Programming &amp; Scripting</h3>
+              <p>I use scripts to organize test results and build browser tools for common data conversions.</p>
+              <ul>
+              <li>Python</li>
+              <li>Bash</li>
+              <li>SQL</li>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+
+              <button type="button" class="text-action" data-open="decoder" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View DecoderX Toolkit</button>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Systems &amp; platforms" data-terms="OS">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#screen"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Systems &amp; platforms<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Kali Linux, Ubuntu, Windows <span>+4 more</span></p>
+            <div class="topic-body">
+              <h3>Operating Systems &amp; Platforms</h3>
+              <p>My development and testing work spans desktop and mobile systems, databases, and version control.</p>
+              <ul>
+              <li>Kali Linux</li>
+              <li>Ubuntu</li>
+              <li>Windows</li>
+              <li>Android</li>
+              <li>MySQL</li>
+              <li>Git</li>
+              <li>GitHub</li>
+            </ul>
+
+
+            </div>
+          </article>
+          <article class="topic catalog" data-section="tools" data-label="Cloud &amp; deployment" data-terms="hosting">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#cloud"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Cloud &amp; deployment<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Cloudflare, Cloudflare Pages, Netlify <span>+3 more</span></p>
+            <div class="topic-body">
+              <h3>Cloud &amp; Web Deployment</h3>
+              <p>I use static hosting and DNS services to publish and maintain my web projects.</p>
+              <ul>
+              <li>Cloudflare</li>
+              <li>Cloudflare Pages</li>
+              <li>Netlify</li>
+              <li>GitHub Pages</li>
+              <li>DNS Management</li>
+              <li data-terms="WAF">Web Application Firewall</li>
+            </ul>
+
+              <button type="button" class="text-action" data-open="meta" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View MetaDrishti</button>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="standards" data-label="Security standards" data-terms="references">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#book"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Standards &amp; frameworks<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">OWASP Top 10, OWASP API Security Top 10, OWASP WSTG <span>+6 more</span></p>
+            <div class="topic-body">
+              <h3>Security Standards &amp; Frameworks</h3>
+              <p>These references help me organize security reviews, classify findings, and communicate risk.</p>
+              <ul>
+              <li>OWASP Top 10</li>
+              <li data-terms="OWASP API Top 10">OWASP API Security Top 10</li>
+              <li data-terms="web security testing guide">OWASP WSTG</li>
+              <li data-terms="mobile application security verification standard">OWASP MASVS</li>
+              <li data-terms="ISO IEC 27001 2022">ISO 27001:2022</li>
+              <li data-terms="information security management system">ISMS</li>
+              <li data-terms="common vulnerability scoring system">CVSS</li>
+              <li data-terms="common vulnerabilities and exposures">CVE</li>
+              <li data-terms="common weakness enumeration">CWE</li>
+            </ul>
+
+              <button type="button" class="text-action" data-open="suite" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>View API security test suite</button>
+            </div>
+          </article>
+          <article class="topic catalog" data-section="standards" data-label="Documentation" data-terms="work tools">
+            <div class="topic-heading">
+              <svg class="icon" aria-hidden="true"><use href="#paper"/></svg>
+              <h3><button type="button" aria-haspopup="dialog" aria-controls="topic-detail" data-topic>Documentation<svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button></h3>
+            </div>
+            <p class="examples">Notion, Microsoft Excel, Google Sheets <span>+2 more</span></p>
+            <div class="topic-body">
+              <h3>Productivity &amp; Documentation</h3>
+              <p>I track findings, write reports, and coordinate with developers as fixes move through review.</p>
+              <ul>
+              <li>Notion</li>
+              <li>Microsoft Excel</li>
+              <li>Google Sheets</li>
+              <li>GitHub Issues</li>
+              <li>Microsoft Teams</li>
+            </ul>
+
+              <a class="text-action" href="#experience"><svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg>View work experience</a>
+            </div>
+          </article>
+      </div>
+      <div class="no-matches" hidden>
+        <p>Try a tool like Postman or a skill like access control.</p>
+        <button class="text-action" type="button">Clear search</button>
       </div>
     </div>
   </section>
@@ -240,375 +674,58 @@
 
   <section id="experience" class="section experience" aria-labelledby="experience-title">
     <div class="frame">
-      <div class="history">
-        <div class="background">
-          <h2 id="experience-title">Experience<span>.</span></h2>
-          <p>I started in electronics quality control. Today, I test the security of software that colleges use to manage student and staff records.</p>
-          <a class="text-action" href="assets/Vikas-Sultane-Resume.pdf" download><svg aria-hidden="true" class="icon"><use href="#paper"/></svg>Download résumé</a>
-        </div>
-        <div class="timeline">
-          <article>
-            <p class="period"><time datetime="2025-04">Apr 2025</time> – Present</p>
+      <div class="heading-row">
+        <h2 id="experience-title">Experience<span>.</span></h2>
+        <a class="text-action" href="assets/Vikas-Sultane-Resume.pdf" download><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download résumé</a>
+      </div>
+      <div class="career">
+        <article>
+          <div class="when"><time datetime="2025-04">Apr 2025</time> – Present</div>
+          <div>
             <h3>Security Test Engineer</h3>
             <p class="org">vmedulife Software Pvt. Ltd.</p>
-            <p class="role-scope">I test the platform’s web application, Android app, and REST APIs, focusing on authentication, session management, and access control.</p>
-            <ul class="contributions">
-              <li>Reported <strong>15+ critical vulnerabilities</strong> and documented the potential impact of each one on users and their data.</li>
-              <li>Wrote <strong>100+ API security test cases</strong> covering permissions for students, faculty, and administrators across institutions.</li>
-              <li>Work with developers to verify fixes and run regression tests to confirm that users retain the access they need.</li>
-              <li>Contribute to ISO 27001 policies on network security, antivirus protection, threat intelligence, and incident management.</li>
-            </ul>
-          </article>
-          <article>
-            <p class="period"><time datetime="2025-03">Mar 2025</time> – <time datetime="2025-04">Apr 2025</time></p>
+            <p>I test web, Android and API access controls for software that colleges use to manage student and staff records. I work with developers to verify fixes and contribute to ISO 27001 policies.</p>
+            <div class="impact">
+              <div><strong>15<span>+</span></strong><span>Critical vulnerabilities reported</span></div>
+              <div><strong>100<span>+</span></strong><span>API security test cases written</span></div>
+            </div>
+            <button class="text-action" data-open="suite" type="button" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Read API security case study</button>
+          </div>
+        </article>
+        <article>
+          <div class="when"><time datetime="2025-03">Mar 2025</time> – <time datetime="2025-04">Apr 2025</time></div>
+          <div>
             <h3>Trainee Engineer</h3>
             <p class="org">East Sun Electronics</p>
-            <ul class="contributions">
-              <li>Assembled electronic products and inspected incoming components and finished units for quality.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-      <div class="education">
-        <h3>Education</h3>
-        <div class="qualification">
-          <svg aria-hidden="true" class="icon"><use href="#cap"/></svg>
-          <div>
-            <h4>B.Tech in Electronics and Telecommunication Engineering</h4>
-            <p>Government College of Engineering, Yavatmal</p>
-            <p class="period">2021 – 2025</p>
+            <p>I assembled electronic products and inspected components and finished units for quality.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills" class="section skills" aria-labelledby="skills-title">
-    <div class="frame">
-      <div class="heading-row">
-        <h2 id="skills-title">Skills &amp; tools<span>.</span></h2>
-        <div class="skill-search" hidden>
-          <svg aria-hidden="true" class="icon"><use href="#search"/></svg>
-          <input type="search" id="skill-search" placeholder="Search all skills and tools" aria-label="Search all skills and tools" aria-controls="skill-groups" autocomplete="off" spellcheck="false">
-          <button hidden class="icon-button" type="button" aria-label="Clear search"><svg aria-hidden="true" class="icon"><use href="#cross"/></svg></button>
-        </div>
-      </div>
-      <div class="filters" hidden>
-        <div class="skill-choices" role="group" aria-label="Browse skills by category">
-          <button type="button" data-filter="skills" aria-pressed="true">Security<span> skills</span></button>
-          <button type="button" data-filter="tools" aria-pressed="false">Tools<span> &amp; platforms</span></button>
-          <button type="button" data-filter="standards" aria-pressed="false">Standards<span> &amp; documentation</span></button>
-        </div>
-        <span id="match-count" role="status" aria-live="polite"></span>
-        <button type="button" class="text-action" id="toggle-skills" aria-controls="skill-groups">
-          <svg aria-hidden="true" class="icon"><use href="#rows"/></svg><span>View all</span>
-        </button>
-      </div>
-      <div class="skill-browser">
-        <div class="skill-sidebar" hidden>
-          <div class="topic-list" role="group" aria-label="Choose a topic"></div>
-          <label class="topic-select">
-            <svg aria-hidden="true" class="icon"><use href="#globe"/></svg>
-            <select aria-label="Choose a topic" aria-controls="skill-groups"></select>
-            <svg aria-hidden="true" class="icon"><use href="#down"/></svg>
-          </label>
-        </div>
-        <div id="skill-groups">
-          <article class="skill-group" data-section="skills" data-label="Web applications" data-terms="web app security web pentesting web testing">
-            <h3><svg aria-hidden="true" class="icon"><use href="#globe"/></svg><span>Web Application Security</span></h3>
-            <p class="skill-note">I review how web applications handle sign-in, protect sessions, and enforce permissions.</p>
-            <ul>
-              <li>OWASP Top 10</li>
-              <li>Web Application Penetration Testing</li>
-              <li>Authentication &amp; Authorization</li>
-              <li>Session Management</li>
-              <li>Business Logic Testing</li>
-              <li>Input Validation</li>
-              <li data-terms="sqli">SQL Injection Assessment</li>
-              <li data-terms="cross-site scripting">XSS Assessment</li>
-              <li>Access Control Testing</li>
-              <li>Security Configuration Review</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Burp Suite · OWASP ZAP · Browser DevTools</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="API security" data-terms="api web services">
-            <h3><svg aria-hidden="true" class="icon"><use href="#api"/></svg><span>API Security</span></h3>
-            <p class="skill-note">I check what different users can see and change, including how each institution’s data stays separate.</p>
-            <ul>
-              <li data-terms="OWASP API Top 10">OWASP API Security Top 10</li>
-              <li>REST API Security</li>
-              <li data-terms="API pentesting">API Penetration Testing</li>
-              <li data-terms="broken object level authorization insecure direct object references">BOLA / IDOR</li>
-              <li data-terms="broken function level authorization">BFLA</li>
-              <li data-terms="json web tokens">Token &amp; JWT Security</li>
-              <li data-terms="multitenancy tenant isolation">Multi-Tenant Security</li>
-              <li data-terms="rate limiting">Rate Limit Assessment</li>
-              <li>API Authentication</li>
-              <li>Sensitive Data Exposure</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Postman · Burp Suite · cURL</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="VAPT" data-terms="pentesting">
-            <h3><svg aria-hidden="true" class="icon"><use href="#shield"/></svg><span>Vulnerability Assessment &amp; Penetration Testing (VAPT)</span></h3>
-            <p class="skill-note">I document the impact of security issues and work with developers to verify each fix.</p>
-            <ul>
-              <li>Vulnerability Assessment</li>
-              <li>Penetration Testing</li>
-              <li data-terms="black-box">Black Box Testing</li>
-              <li data-terms="grey box grey-box gray-box">Gray Box Testing</li>
-              <li>Risk Assessment</li>
-              <li data-terms="common vulnerability scoring system">CVSS Scoring</li>
-              <li>Security Reporting</li>
-              <li>Remediation Validation</li>
-              <li>Security Regression Testing</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Burp Suite · Nessus · OpenVAS</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="Digital forensics" data-terms="digital forensic incident response">
-            <h3><svg aria-hidden="true" class="icon"><use href="#finger"/></svg><span>Digital Forensics &amp; DFIR</span></h3>
-            <p class="skill-note">I use timestamps, file metadata, and device history to piece together a sequence of events.</p>
-            <ul>
-              <li>Digital Evidence Collection</li>
-              <li>Metadata Analysis</li>
-              <li data-terms="artefact">Windows Artifact Analysis</li>
-              <li data-terms="filesystem">File System Forensics</li>
-              <li>USB Forensics</li>
-              <li>Browser Forensics</li>
-              <li>Log Analysis</li>
-              <li>Timeline Analysis</li>
-              <li>File Integrity Verification</li>
-              <li>Incident Response Fundamentals</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>FTK Imager · Autopsy · ExifTool · MetaDrishti</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="Mobile security" data-terms="android app security">
-            <h3><svg aria-hidden="true" class="icon"><use href="#mobile"/></svg><span>Mobile Application Security</span></h3>
-            <p class="skill-note">My Android work covers how apps store data, communicate with services, and handle logs.</p>
-            <ul>
-              <li>Android Security Testing</li>
-              <li>APK Analysis</li>
-              <li>Static Analysis</li>
-              <li>Dynamic Analysis</li>
-              <li>Insecure Data Storage</li>
-              <li>SSL/TLS Assessment</li>
-              <li>Application Log Analysis</li>
-              <li>Reverse Engineering Fundamentals</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>ADB · JADX · Android Emulator · Logcat</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="Network security" data-terms="networking">
-            <h3><svg aria-hidden="true" class="icon"><use href="#network"/></svg><span>Network Security</span></h3>
-            <p class="skill-note">I review network traffic, service configurations, and the protocols that connect applications.</p>
-            <ul>
-              <li>TCP/IP</li>
-              <li>DNS</li>
-              <li>HTTP/HTTPS</li>
-              <li>SSL/TLS</li>
-              <li>Network Reconnaissance</li>
-              <li>Network Vulnerability Assessment</li>
-              <li>Packet Analysis</li>
-              <li>Firewall Fundamentals</li>
-              <li>Subnetting</li>
-              <li>Routing &amp; Switching</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Wireshark · Nmap · Nessus</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="OSINT &amp; investigation" data-terms="open source intelligence">
-            <h3><svg aria-hidden="true" class="icon"><use href="#search"/></svg><span>OSINT &amp; Cyber Investigation</span></h3>
-            <p class="skill-note">I compare public records and threat intelligence to understand a domain’s history and digital footprint.</p>
-            <ul>
-              <li>Open Source Intelligence</li>
-              <li>Digital Footprint Analysis</li>
-              <li>IP &amp; Domain Intelligence</li>
-              <li>DNS Analysis</li>
-              <li>Threat Intelligence</li>
-              <li>Metadata Investigation</li>
-              <li>Cybercrime Investigation Fundamentals</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>VirusTotal · AbuseIPDB · WHOIS · IPinfo</span></p>
-          </article>
-          <article class="skill-group" data-section="skills" data-label="Governance &amp; risk" data-terms="governance risk compliance">
-            <h3><svg aria-hidden="true" class="icon"><use href="#policy"/></svg><span>GRC &amp; Information Security</span></h3>
-            <p class="skill-note">I contribute to security policies and document risks, controls, and incident management responsibilities.</p>
-            <ul>
-              <li data-terms="ISO IEC 27001 2022">ISO 27001:2022</li>
-              <li data-terms="information security management system">ISMS</li>
-              <li>Security Risk Assessment</li>
-              <li>Security Policy Documentation</li>
-              <li>Incident Management</li>
-              <li>Threat Intelligence Management</li>
-              <li>Network Security Policies</li>
-              <li>Information Security Controls</li>
-            </ul>
-            <p class="related-tools"><strong><svg aria-hidden="true" class="icon"><use href="#tools"/></svg>Tools</strong><span>Notion · Microsoft Excel · Google Sheets</span></p>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Web &amp; API tools" data-terms="web security tools API testing">
-            <h3><svg aria-hidden="true" class="icon"><use href="#globe"/></svg><span>Web &amp; API Security</span></h3>
-            <p class="skill-note">These are the tools I use to review web traffic, check API behavior, and document findings.</p>
-            <ul>
-              <li>Burp Suite</li>
-              <li>Postman</li>
-              <li data-terms="Zed Attack Proxy">OWASP ZAP</li>
-              <li>cURL</li>
-              <li data-terms="SQLmap">sqlmap</li>
-              <li data-terms="developer tools">Browser DevTools</li>
-            </ul>
-            <button type="button" class="text-action related-project" data-open="suite" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>View API security test suite</button>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Forensics tools" data-terms="DFIR digital forensic tools">
-            <h3><svg aria-hidden="true" class="icon"><use href="#finger"/></svg><span>Digital Forensics</span></h3>
-            <p class="skill-note">My toolkit covers evidence collection, file recovery, metadata inspection, and Windows activity history.</p>
-            <ul>
-              <li>TriageIR</li>
-              <li>DART 2.0</li>
-              <li>FTK Imager</li>
-              <li>Autopsy</li>
-              <li>ExifTool</li>
-              <li>LastActivityView</li>
-              <li>USBDeview</li>
-              <li>WifiHistoryView</li>
-              <li>PhotoRec</li>
-              <li>TestDisk</li>
-              <li>MetaDrishti</li>
-            </ul>
-            <button type="button" class="text-action related-project" data-open="meta" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>View MetaDrishti</button>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Network &amp; assessment" data-terms="VAPT network tools">
-            <h3><svg aria-hidden="true" class="icon"><use href="#network"/></svg><span>Vulnerability Assessment &amp; Network Security</span></h3>
-            <p class="skill-note">I use these tools for network visibility, configuration reviews, and vulnerability assessments.</p>
-            <ul>
-              <li>Nmap</li>
-              <li>Nessus</li>
-              <li>OpenVAS</li>
-              <li>Acunetix</li>
-              <li>Nuclei</li>
-              <li>WPScan</li>
-              <li>Wireshark</li>
-            </ul>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Android tools" data-terms="mobile app tools">
-            <h3><svg aria-hidden="true" class="icon"><use href="#mobile"/></svg><span>Android Application Security</span></h3>
-            <p class="skill-note">I use an Android test environment to examine application behavior, local storage, and logs.</p>
-            <ul>
-              <li data-terms="Android Debug Bridge">ADB</li>
-              <li>JADX</li>
-              <li>Apktool</li>
-              <li>Frida</li>
-              <li>Objection</li>
-              <li>Android Emulator</li>
-              <li>SQLite3</li>
-              <li>Logcat</li>
-            </ul>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="OSINT &amp; intelligence" data-terms="open source intelligence">
-            <h3><svg aria-hidden="true" class="icon"><use href="#search"/></svg><span>OSINT &amp; Threat Intelligence</span></h3>
-            <p class="skill-note">These sources help me compare public domain records, certificate history, and reputation reports.</p>
-            <ul>
-              <li>Shodan</li>
-              <li>VirusTotal</li>
-              <li>AbuseIPDB</li>
-              <li>WHOIS</li>
-              <li>IPinfo</li>
-              <li>SecurityTrails</li>
-              <li>Certificate Transparency</li>
-              <li data-terms="advanced search operators">Google Dorking</li>
-            </ul>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Performance testing" data-terms="performance testing">
-            <h3><svg aria-hidden="true" class="icon"><use href="#gauge"/></svg><span>Performance &amp; Load Testing</span></h3>
-            <p class="skill-note">I compare response times, throughput, and error rates under different workloads.</p>
-            <ul>
-              <li>Apache JMeter</li>
-              <li>Grafana k6</li>
-              <li>Vegeta</li>
-            </ul>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Programming &amp; scripting" data-terms="languages">
-            <h3><svg aria-hidden="true" class="icon"><use href="#code"/></svg><span>Programming &amp; Scripting</span></h3>
-            <p class="skill-note">I use scripts to organize test results and build browser tools for common data conversions.</p>
-            <ul>
-              <li>Python</li>
-              <li>Bash</li>
-              <li>SQL</li>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
-            </ul>
-            <button type="button" class="text-action related-project" data-open="decoder" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>View DecoderX Toolkit</button>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Systems &amp; platforms" data-terms="OS">
-            <h3><svg aria-hidden="true" class="icon"><use href="#screen"/></svg><span>Operating Systems &amp; Platforms</span></h3>
-            <p class="skill-note">My development and testing work spans desktop and mobile systems, databases, and version control.</p>
-            <ul>
-              <li>Kali Linux</li>
-              <li>Ubuntu</li>
-              <li>Windows</li>
-              <li>Android</li>
-              <li>MySQL</li>
-              <li>Git</li>
-              <li>GitHub</li>
-            </ul>
-          </article>
-          <article class="skill-group" data-section="tools" data-label="Cloud &amp; deployment" data-terms="hosting">
-            <h3><svg aria-hidden="true" class="icon"><use href="#cloud"/></svg><span>Cloud &amp; Web Deployment</span></h3>
-            <p class="skill-note">I use static hosting and DNS services to publish and maintain my web projects.</p>
-            <ul>
-              <li>Cloudflare</li>
-              <li>Cloudflare Pages</li>
-              <li>Netlify</li>
-              <li>GitHub Pages</li>
-              <li>DNS Management</li>
-              <li data-terms="WAF">Web Application Firewall</li>
-            </ul>
-            <button type="button" class="text-action related-project" data-open="meta" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="#grid"/></svg>View MetaDrishti</button>
-          </article>
-          <article class="skill-group" data-section="standards" data-label="Security standards" data-terms="references">
-            <h3><svg aria-hidden="true" class="icon"><use href="#book"/></svg><span>Security Standards &amp; Frameworks</span></h3>
-            <p class="skill-note">These references help me organize security reviews, classify findings, and communicate risk.</p>
-            <ul>
-              <li>OWASP Top 10</li>
-              <li data-terms="OWASP API Top 10">OWASP API Security Top 10</li>
-              <li data-terms="web security testing guide">OWASP WSTG</li>
-              <li data-terms="mobile application security verification standard">OWASP MASVS</li>
-              <li data-terms="ISO IEC 27001 2022">ISO 27001:2022</li>
-              <li data-terms="information security management system">ISMS</li>
-              <li data-terms="common vulnerability scoring system">CVSS</li>
-              <li data-terms="common vulnerabilities and exposures">CVE</li>
-              <li data-terms="common weakness enumeration">CWE</li>
-            </ul>
-          </article>
-          <article class="skill-group" data-section="standards" data-label="Documentation" data-terms="work tools">
-            <h3><svg aria-hidden="true" class="icon"><use href="#paper"/></svg><span>Productivity &amp; Documentation</span></h3>
-            <p class="skill-note">I track findings, write reports, and coordinate with developers as fixes move through review.</p>
-            <ul>
-              <li>Notion</li>
-              <li>Microsoft Excel</li>
-              <li>Google Sheets</li>
-              <li>GitHub Issues</li>
-              <li>Microsoft Teams</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-      <div class="no-matches" hidden>
-        <p>Try a skill like “API” or a tool like “Autopsy”.</p>
-        <button type="button" class="text-action">Clear search and browse topics</button>
+        </article>
+        <article>
+          <div class="when"><time datetime="2021">2021</time> – <time datetime="2025">2025</time></div>
+          <div>
+            <h3>B.Tech in Electronics and Telecommunication Engineering</h3>
+            <p class="org">Government College of Engineering, Yavatmal</p>
+            <button type="button" data-open="antenna" class="text-action" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#cap"/></svg>View final year project</button>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="contact section" id="contact" aria-labelledby="contact-title">
     <div class="frame">
-      <h2 id="contact-title">Get in touch<span>.</span></h2>
-      <p>Hiring for an application security role or working on a forensics project? I’d love to hear from you.</p>
+      <div class="contact-message">
+        <h2 id="contact-title">Get in touch<span>.</span></h2>
+      <p>I’m open to application security roles and digital forensics projects.</p>
       <div class="contact-address">
         <a class="email" href="mailto:vikassultane214@gmail.com">vikassultane214@gmail.com</a>
         <button type="button" class="icon-button copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true" class="icon"><use href="#copy"/></svg></button>
         <span class="copy-status" role="status"></span>
       </div>
+      </div>
       <div class="channels">
         <a href="https://www.linkedin.com/in/vikas-sultane-82244322b" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#linkedin"/></svg> LinkedIn</a>
-        <a href="https://github.com/vikassultane" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#github"/></svg> GitHub</a>
+        <a href="https://github.com/vikassultane111-pixel" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#github"/></svg> GitHub</a>
         <a href="https://wa.me/917058789475" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#whatsapp"/></svg> WhatsApp</a>
       </div>
     </div>
@@ -617,11 +734,17 @@
 
 <footer>
   <div class="frame footer-inner">
-    <span>© <span id="year">2026</span> Vikas Sultane</span>
+    <span>© <span id="year">2027</span> Vikas Sultane</span>
     <a href="#home">Back to top</a>
   </div>
 </footer>
 
+<dialog class="project-dialog skill-detail" id="topic-detail" aria-labelledby="topic-title">
+  <form method="dialog"><button class="icon-button" aria-label="Close topic" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></form>
+  <p class="category" id="topic-category"></p>
+  <h2 id="topic-title"></h2>
+  <div class="topic-content"></div>
+</dialog>
 <dialog class="project-dialog meta-dialog" id="meta" aria-labelledby="meta-title">
   <div class="meta-head">
     <div>
